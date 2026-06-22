@@ -1,0 +1,11 @@
+<?php $page_title='Cart'; require_once 'config/init.php';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+    $action=$_POST['action'] ?? '';
+    if($action==='add') { $id=(int)($_POST['id']??0); $qty=max(1,(int)($_POST['qty']??1)); $stmt=$conn->prepare("SELECT id FROM menu_items WHERE id=? AND availability='available'"); $stmt->bind_param('i',$id); $stmt->execute(); if($stmt->get_result()->fetch_assoc()){ $_SESSION['cart'][$id]=($_SESSION['cart'][$id] ?? 0)+$qty; flash('success','Food added to cart.'); if(isset($_POST['buy_now'])) redirect('checkout.php'); } }
+    if($action==='update') { foreach(($_POST['qty']??[]) as $id=>$qty){$id=(int)$id;$qty=(int)$qty;if($qty<=0) unset($_SESSION['cart'][$id]); else $_SESSION['cart'][$id]=$qty;} flash('success','Cart updated.'); }
+    if($action==='remove') { $id=(int)($_POST['id']??0); unset($_SESSION['cart'][$id]); flash('success','Item removed.'); }
+    redirect('cart.php');
+}
+$items=cart_items($conn); $sub=cart_subtotal($conn); include 'includes/public_header.php'; ?>
+<section class="container checkout-layout"><div class="checkout-card"><h1>Your Cart</h1><?php if(!$items): ?><div class="empty-state">Your cart is empty. <a href="menu_public.php">Browse menu</a></div><?php else: ?><form method="post"><input type="hidden" name="action" value="update"><div class="cart-table"><?php foreach($items as $it): ?><div class="cart-row"><img src="<?= h(img_path($it['image'])) ?>" alt="<?= h($it['food_name'] ?? 'Food item') ?>" loading="lazy" decoding="async"><div><h3><?= h($it['food_name']) ?></h3><p><?= money($it['price']) ?></p></div><input type="number" min="0" name="qty[<?= (int)$it['id'] ?>]" value="<?= (int)$it['quantity'] ?>"><strong><?= money($it['subtotal']) ?></strong></div><?php endforeach; ?></div><button class="btn btn-outline">Update Cart</button></form><?php endif; ?></div><aside class="order-summary"><h2>Order Summary</h2><p><span>Subtotal</span><b><?= money($sub) ?></b></p><p><span>Delivery Fee</span><b><?= money(delivery_fee($sub)) ?></b></p><p><span>Packaging Fee</span><b><?= money(packaging_fee($sub)) ?></b></p><h3><span>Total</span><b><?= money(cart_total($conn)) ?></b></h3><a class="btn block" href="checkout.php">Proceed to Checkout</a><a class="mini-link" href="menu_public.php">Continue Shopping</a></aside></section>
+<?php include 'includes/public_footer.php'; ?>

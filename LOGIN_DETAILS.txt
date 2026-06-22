@@ -1,0 +1,25 @@
+REENS FOODIE HUB - LOGIN DETAILS
+
+Admin Dashboard:
+Username: admin
+Password: admin123
+
+Manager:
+Username: manager
+Password: manager123
+
+Cashier:
+Username: cashier
+Password: cashier123
+
+Kitchen Staff:
+Username: kitchen
+Password: kitchen123
+
+Delivery Staff:
+Username: delivery
+Password: delivery123
+
+Customer Website Account:
+Username: customer
+Password: customer123

@@ -1,0 +1,22 @@
+All visible food and presentation images in this project were recreated as original generated graphic assets for this delivery. They are not webpage screenshots.
+assets/images/foods/beef-pilau.jpg
+assets/images/foods/burger-card.jpg
+assets/images/foods/chapati.jpg
+assets/images/foods/chicken-biryani.jpg
+assets/images/foods/chicken-burger.jpg
+assets/images/foods/chicken-wrap.jpg
+assets/images/foods/chocolate-cake.jpg
+assets/images/foods/coca-cola.jpg
+assets/images/foods/fanta.jpg
+assets/images/foods/fried-chicken-card.jpg
+assets/images/foods/fried-chicken.jpg
+assets/images/foods/hero-fried-chicken.jpg
+assets/images/foods/loaded-fries.jpg
+assets/images/foods/masala-chips.jpg
+assets/images/foods/meaty-pizza.jpg
+assets/images/foods/pizza-card.jpg
+assets/images/foods/product-fried-chicken.jpg
+assets/images/foods/samosa.jpg
+assets/images/foods/sprite.jpg
+assets/images/foods/strawberry-smoothie.jpg
+assets/images/foods/vanilla-milkshake.jpg
